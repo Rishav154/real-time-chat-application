@@ -4,6 +4,7 @@ import TagRoundedIcon from '@mui/icons-material/TagRounded';
 import PhoneRoundedIcon from '@mui/icons-material/PhoneRounded';
 import VideocamRoundedIcon from '@mui/icons-material/VideocamRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 
 import API from '../services/api';
 import { useSocket } from '../hooks/useSocket';
@@ -12,7 +13,7 @@ import MessageBubble from './MessageBubble';
 import MessageInput from './MessageInput';
 import TypingIndicator from './TypingIndicator';
 
-const ChatWindow = ({ room }) => {
+const ChatWindow = ({ room, onBack }) => {
   const { user: currentUser } = useAuth();
   const { socket, onlineUsers } = useSocket();
   const [messages, setMessages] = useState([]);
@@ -97,6 +98,12 @@ const ChatWindow = ({ room }) => {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <IconButton 
+            onClick={onBack} 
+            sx={{ display: { xs: 'flex', md: 'none' }, mr: -0.5, color: 'text.secondary', p: 1 }}
+          >
+            <ArrowBackRoundedIcon sx={{ fontSize: 22 }} />
+          </IconButton>
           <Avatar
             sx={{
               width: 40, height: 40,

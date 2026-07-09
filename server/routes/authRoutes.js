@@ -1,6 +1,6 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { registerUser, loginUser } = require('../controllers/authController');
+const { registerUser, loginUser, loginGuest } = require('../controllers/authController');
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -12,5 +12,6 @@ const router = express.Router();
 
 router.post('/register', authLimiter, registerUser);
 router.post('/login', authLimiter, loginUser);
+router.post('/guest', authLimiter, loginGuest);
 
 module.exports = router;

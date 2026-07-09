@@ -12,10 +12,14 @@ const DEV_SOCKET_URL = Platform.select({
   ios: 'http://localhost:5000',
 });
 
+const PROD_API_URL = 'https://real-time-chat-application-3bhj.onrender.com/api';
+const PROD_SOCKET_URL = 'https://real-time-chat-application-3bhj.onrender.com';
+
 // Environment configuration.
-// If process.env.API_URL is supplied, it is preferred, otherwise falls back to emulator-friendly local URL.
-export const API_URL = process.env.API_URL || DEV_API_URL;
-export const SOCKET_URL = process.env.SOCKET_URL || DEV_SOCKET_URL;
+// In development, __DEV__ is true, so it uses local URLs.
+// In the release APK, __DEV__ is false, so it will use your Render backend.
+export const API_URL = __DEV__ ? DEV_API_URL : (process.env.API_URL || PROD_API_URL);
+export const SOCKET_URL = __DEV__ ? DEV_SOCKET_URL : (process.env.SOCKET_URL || PROD_SOCKET_URL);
 
 // Secure Storage Keys
 export const STORAGE_KEYS = {

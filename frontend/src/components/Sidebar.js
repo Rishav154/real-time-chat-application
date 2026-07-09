@@ -59,7 +59,7 @@ const Sidebar = ({ rooms, activeRoomId, onRoomSelect, typingUsers = {}, onRoomCr
     <Box
       sx={{
         width: { xs: '100%', md: 320 }, height: '100%',
-        display: 'flex', flexDirection: 'column',
+        display: { xs: activeRoomId ? 'none' : 'flex', md: 'flex' }, flexDirection: 'column',
         bgcolor: 'background.paper',
         borderRight: '1px solid',
         borderColor: 'divider',

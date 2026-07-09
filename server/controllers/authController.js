@@ -80,7 +80,40 @@ const loginUser = async (req, res, next) => {
   }
 };
 
+// @desc    Authenticate as guest
+// @route   POST /api/auth/guest
+// @access  Public
+const loginGuest = async (req, res, next) => {
+  try {
+    const randomId = Math.floor(10000 + Math.random() * 90000);
+    const username = `Guest_${randomId}`;
+    const email = `guest_${randomId}@example.com`;
+    const password = `guest_${Date.now()}_${Math.random()}`; // Random unknown password
+
+    const user = await User.create({
+      username,
+      email,
+      password,
+    });
+
+    if (user) {
+      res.status(201).json({
+        _id: user._id,
+        username: user.username,
+        email: user.email,
+        token: generateToken(user._id),
+      });
+    } else {
+      res.status(400);
+      throw new Error('Failed to create guest user');
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
+  loginGuest,
 };

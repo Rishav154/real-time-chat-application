@@ -63,6 +63,27 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const loginAsGuest = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const response = await API.post('/auth/guest');
+      const { token: userToken, ...userData } = response.data;
+
+      localStorage.setItem('token', userToken);
+      localStorage.setItem('user', JSON.stringify(userData));
+
+      setToken(userToken);
+      setUser(userData);
+      setLoading(false);
+      return true;
+    } catch (err) {
+      setError(err.response?.data?.message || 'Guest login failed.');
+      setLoading(false);
+      return false;
+    }
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -79,6 +100,7 @@ export const AuthProvider = ({ children }) => {
         error,
         login,
         register,
+        loginAsGuest,
         logout,
         setError,
       }}

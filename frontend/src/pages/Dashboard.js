@@ -102,9 +102,9 @@ const Dashboard = () => {
       <Box sx={{ flexGrow: 1, display: 'flex', overflow: 'hidden' }}>
         <Sidebar rooms={rooms} activeRoomId={activeRoom?._id} onRoomSelect={handleRoomSelect} onRoomCreated={handleRoomCreated} loading={loading} />
 
-        <Box sx={{ flexGrow: 1, height: '100%', display: 'flex', overflow: 'hidden' }}>
+        <Box sx={{ flexGrow: 1, height: '100%', display: { xs: activeRoom ? 'flex' : 'none', md: 'flex' }, overflow: 'hidden' }}>
           {activeRoom ? (
-            <ChatWindow room={activeRoom} key={activeRoom._id} />
+            <ChatWindow room={activeRoom} key={activeRoom._id} onBack={() => setActiveRoom(null)} />
           ) : (
             <Box
               sx={{

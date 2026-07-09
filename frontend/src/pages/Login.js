@@ -10,7 +10,7 @@ const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const { login, user, loading, error, setError } = useAuth();
+  const { login, loginAsGuest, user, loading, error, setError } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,6 +22,11 @@ const Login = () => {
     e.preventDefault();
     if (!username || !password) return;
     const success = await login(username, password);
+    if (success) navigate('/');
+  };
+
+  const handleGuestLogin = async () => {
+    const success = await loginAsGuest();
     if (success) navigate('/');
   };
 
@@ -105,6 +110,17 @@ const Login = () => {
           />
           <Button type="submit" variant="contained" color="primary" fullWidth size="large" disabled={loading} sx={{ mt: 1, py: 1.4 }}>
             {loading ? <CircularProgress size={22} sx={{ color: '#ffffff' }} /> : 'Sign In'}
+          </Button>
+          <Button 
+            variant="outlined" 
+            color="secondary" 
+            fullWidth 
+            size="large" 
+            disabled={loading} 
+            onClick={handleGuestLogin}
+            sx={{ py: 1.4, mt: -1 }}
+          >
+            Continue as Guest
           </Button>
         </Box>
 
