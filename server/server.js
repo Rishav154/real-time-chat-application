@@ -57,6 +57,11 @@ app.get('/', (req, res) => {
   res.send('Real-time Chat API Server is running...');
 });
 
+// Keepalive endpoint for cron jobs
+app.get('/api/keepalive', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Server is alive' });
+});
+
 // Handle undefined routes
 app.use((req, res, next) => {
   res.status(404);

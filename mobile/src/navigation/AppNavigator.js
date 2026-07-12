@@ -11,6 +11,7 @@ import RoomChat from '../screens/RoomChat';
 import PrivateChat from '../screens/PrivateChat';
 import Profile from '../screens/Profile';
 import Settings from '../screens/Settings';
+import Explore from '../screens/Explore';
 
 const Stack = createNativeStackNavigator();
 
@@ -33,6 +34,7 @@ const AppNavigator = () => {
         <Stack.Screen name="PrivateChat" component={PrivateChat} />
         <Stack.Screen name="Profile" component={Profile} />
         <Stack.Screen name="Settings" component={Settings} />
+        <Stack.Screen name="Explore" component={Explore} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -166,6 +166,10 @@ const Home = ({ navigation }) => {
   // Top Bar Actions
   const headerActions = [
     {
+      icon: 'compass-outline',
+      onPress: () => navigation.navigate('Explore'),
+    },
+    {
       icon: showSearch ? 'close' : 'magnify',
       onPress: () => {
         setShowSearch(!showSearch);
